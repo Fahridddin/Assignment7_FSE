@@ -10,6 +10,7 @@ let allTranscripts: Transcript[] = [];
 
 export function initialize(): void {
   allTranscripts = [];
+  StudentIDManager.reset();
   addStudent('Sardor', [
     { course: 'CS360', grade: 100 },
     { course: 'CS411', grade: 100 },
@@ -29,6 +30,10 @@ export function getAll(): Transcript[] {
 // manages the student IDs (class follows the singleton pattern)
 class StudentIDManager {
   private static lastUsedID = 0;
+
+  public static reset(): void {
+    this.lastUsedID = 0;
+  }
 
   public static newID(): number {
     this.lastUsedID++;
